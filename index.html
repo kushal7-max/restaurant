@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Bites | Gourmet Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: #333; background-color: #f9f9f9; }
+        h1, h2, h3, .logo { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- NAVIGATION --- */
+        .tab-buttons {
+            display: flex; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            justify-content: space-between; align-items: center; padding: 0 50px; height: 70px;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: #d35400; }
+        .nav-tabs { display: flex; gap: 0; }
+        .tab-btn {
+            padding: 25px 30px; background: transparent; border: none; cursor: pointer;
+            font-size: 16px; font-weight: 500; transition: all 0.3s; color: #333;
+        }
+        .tab-btn:hover { background: #f4f4f4; color: #d35400; }
+        .tab-btn.active { background: #d35400; color: #fff; }
+
+        /* --- BUTTONS --- */
+        .btn-primary {
+            background: #d35400; color: #fff; padding: 10px 20px; border-radius: 5px;
+            transition: background 0.3s; border: none; cursor: pointer; font-size: 1rem;
+        }
+        .btn-primary:hover { background: #a04000; }
+
+        /* --- TAB CONTENT LOGIC --- */
+        .tab-content { display: none; margin-top: 70px; animation: fadeIn 0.5s; padding-bottom: 50px; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover; background-position: center; height: 100vh;
+            display: flex; justify-content: center; align-items: center; text-align: center; color: #fff;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- SECTIONS GENERAL --- */
+        .section-title { text-align: center; margin-bottom: 40px; margin-top: 50px; }
+        .section-title h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .section-title .line { width: 60px; height: 4px; background: #d35400; margin: 0 auto; }
+        
+        /* --- MENU GRID & IMAGES --- */
+        .menu { padding: 50px 0; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .menu-item {
+            background: #fff; 
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            border-bottom: 5px solid #d35400;
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+        
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .menu-details {
+            padding: 20px;
+        }
+
+        .menu-item:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+        
+        .menu-item::after {
+            content: "Click to Order"; position: absolute; top: 10px; right: 10px;
+            font-size: 0.7rem; background: rgba(255, 255, 255, 0.9); padding: 4px 8px; border-radius: 4px; color: #333; font-weight: bold;
+        }
+
+        .menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px dotted #ccc; padding-bottom: 10px; }
+        .price { font-weight: bold; color: #d35400; font-size: 1.1rem; }
+        .description { font-style: italic; color: #555; }
+
+        /* --- ORDER PAGE STYLES --- */
+        .order-container {
+            max-width: 600px; margin: 0 auto; background: #fff;
+            padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .order-summary {
+            background: #fff3e0; padding: 15px; border-radius: 5px; margin-bottom: 25px;
+            border-left: 4px solid #d35400;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; font-family: inherit;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none; text-align: center; padding: 40px;
+        }
+        .success-icon { font-size: 4rem; margin-bottom: 20px; }
+        .success-text { font-size: 1.5rem; color: #27ae60; font-weight: bold; margin-bottom: 10px; }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 50px; }
+        .contact-info { display: flex; flex-direction: column; gap: 30px; }
+        .info-item { display: flex; gap: 20px; align-items: start; }
+        .info-icon { font-size: 2rem; color: #d35400; }
+        .form-group textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 5px; min-height: 150px; resize: vertical; font-family: inherit; }
+
+        footer { background: #222; color: #fff; padding: 50px 0 20px; margin-top: auto; }
+        .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; text-align: center; gap: 20px; }
+        .footer-col { flex: 1; min-width: 250px; }
+        .copyright { margin-top: 40px; text-align: center; border-top: 1px solid #444; padding-top: 20px; color: #aaa; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .tab-buttons { padding: 0 20px; overflow-x: auto; }
+            .nav-tabs { flex-wrap: nowrap; }
+            .tab-btn { padding: 15px 15px; font-size: 14px; white-space: nowrap; }
+            .hero h1 { font-size: 2.5rem; }
+            .menu-grid, .contact-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tab-buttons">
+        <div class="logo">Savory Bites.</div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('home')">Home</button>
+            <button class="tab-btn" onclick="switchTab('about')">About</button>
+            <button class="tab-btn" onclick="switchTab('menu')">Menu</button>
+            <button class="tab-btn" onclick="switchTab('contact')">Contact</button>
+        </div>
+        <button class="btn-primary" onclick="switchTab('menu')">Order Now</button>
+    </div>
+
+    <div id="home" class="tab-content active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Taste the Difference</h1>
+                <p>Experience fresh, seasonal ingredients handcrafted into unforgettable meals.</p>
+                <button class="btn-primary" onclick="switchTab('menu')">View Menu</button>
+            </div>
+        </section>
+        
+        <section class="container" style="padding: 80px 0;">
+            <div class="section-title"><h2>Why Choose Us</h2><div class="line"></div></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center;">
+                <div><div style="font-size: 3rem; margin-bottom: 20px;">🍽️</div><h3>Fresh Ingredients</h3><p>Locally sourced, organic produce delivered daily.</p></div>
+                <div><div style="font-size: 3rem; margin-bottom: 20px;">👨‍🍳</div><h3>Expert Chefs</h3><p>Culinary team with decades of global experience.</p></div>
+                <div><div style="font-size: 3rem; margin-bottom: 20px;">🌟</div><h3>5-Star Service</h3><p>Dedicated staff ensuring a memorable experience.</p></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="about" class="tab-content">
+        <section class="container" style="padding: 80px 0;">
+            <div class="section-title"><h2>Our Story</h2><div class="line"></div></div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center;">
+                <div>
+                    <p style="margin-bottom: 20px;">Established in 2010, Savory Bites was born from a passion for authentic flavors and community. We believe that food is more than fuel—it is an experience.</p>
+                    <p>Our founder, Chef Marcus Thompson, trained in the finest culinary schools of Europe before returning home to create a destination that celebrates local ingredients.</p>
+                </div>
+                <div style="background: #ddd; height: 300px; border-radius: 10px; background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80') center/cover;"></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="menu" class="tab-content">
+        <section class="menu">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Menu</h2>
+                    <div class="line"></div>
+                    <p style="color: #666; margin-top: 10px;">Click any item to place an order</p>
+                </div>
+                
+                <div class="menu-grid">
+                    <div class="menu-item" onclick="openOrderPage('Grilled Salmon', '$24')">
+                        <img src="https://www.thecookierookie.com/wp-content/uploads/2023/05/featured-grilled-salmon-recipe.jpg" class="menu-img" alt="Grilled Salmon">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Grilled Salmon</h3><span class="price">$24</span></div>
+                            <p class="description">Fresh Atlantic salmon with lemon butter sauce.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" onclick="openOrderPage('Truffle Pasta', '$18')">
+                        <img src="https://images.unsplash.com/photo-1626844131082-256783844137?q=80&w=600&auto=format&fit=crop" class="menu-img" alt="Truffle Pasta">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Truffle Pasta</h3><span class="price">$18</span></div>
+                            <p class="description">Handmade fettuccine with black truffle cream.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" onclick="openOrderPage('Classic Burger', '$16')">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" class="menu-img" alt="Classic Burger">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Classic Burger</h3><span class="price">$16</span></div>
+                            <p class="description">Angus beef, cheddar, caramelized onions.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" onclick="openOrderPage('Caesar Salad', '$12')">
+                        <img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?q=80&w=600&auto=format&fit=crop" class="menu-img" alt="Caesar Salad">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Caesar Salad</h3><span class="price">$12</span></div>
+                            <p class="description">Crisp romaine, garlic croutons, parmesan.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" onclick="openOrderPage('Beef Wellington', '$42')">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" class="menu-img" alt="Beef Wellington">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Beef Wellington</h3><span class="price">$42</span></div>
+                            <p class="description">Tender beef filet wrapped in puff pastry.</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" onclick="openOrderPage('Tiramisu', '$9')">
+                        <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop" class="menu-img" alt="Tiramisu">
+                        <div class="menu-details">
+                            <div class="menu-header"><h3>Tiramisu</h3><span class="price">$9</span></div>
+                            <p class="description">Classic Italian dessert with espresso.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="order" class="tab-content">
+        <div class="container" style="padding: 50px 0;">
+            <div class="section-title"><h2>Complete Your Order</h2><div class="line"></div></div>
+            
+            <div class="order-container">
+                <form id="orderForm" onsubmit="submitOrder(event)">
+                    <div class="order-summary">
+                        <p style="font-size: 0.9rem; color: #666;">You are ordering:</p>
+                        <h3 id="selectedItem" style="color: #d35400;">Item Name</h3>
+                        <p id="selectedPrice" style="font-weight: bold;">$00</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preference *</label>
+                        <select id="vegNonVeg" required>
+                            <option value="" disabled selected>Select Preference</option>
+                            <option value="Veg">Vegetarian</option>
+                            <option value="Non-Veg">Non-Vegetarian</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Table Number *</label>
+                        <input type="number" placeholder="e.g., 5" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" placeholder="Your 10-digit number" pattern="[0-9]{10}" title="10 digit phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Requests (Optional)</label>
+                        <input type="text" placeholder="Less spicy, extra sauce, etc.">
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Confirm Order</button>
+                    <button type="button" onclick="switchTab('menu')" style="width: 100%; margin-top: 10px; background: #ddd; color: #333; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">Cancel</button>
+                </form>
+
+                <div id="successMessage" class="success-message">
+                    <div class="success-icon">✅</div>
+                    <div class="success-text">Order Placed Successfully!</div>
+                    <p>The kitchen has received your request. We will serve you shortly.</p>
+                    <button class="btn-primary" style="margin-top: 20px;" onclick="resetOrder()">Order Something Else</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="tab-content">
+        <section class="container" style="padding: 80px 0;">
+            <div class="section-title"><h2>Get In Touch</h2><div class="line"></div></div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item"><div class="info-icon">📍</div><div><h3>Location</h3><p>123 Culinary Ave,<br>Foodie City, FL 33100</p></div></div>
+                    <div class="info-item"><div class="info-icon">🕒</div><div><h3>Hours</h3><p>Mon-Sun: 11am - 10pm</p></div></div>
+                    <div class="info-item"><div class="info-icon">📞</div><div><h3>Contact</h3><p>(555) 123-4567<br>hello@savorybites.com</p></div></div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send us a message</h3>
+                    <div class="form-group"><input type="text" placeholder="Your Name"></div>
+                    <div class="form-group"><input type="email" placeholder="Your Email"></div>
+                    <div class="form-group"><textarea placeholder="Your Message"></textarea></div>
+                    <button class="btn-primary">Send Message</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col"><h3>Location</h3><p>123 Culinary Ave,<br>Foodie City, FL</p></div>
+            <div class="footer-col"><h3>Hours</h3><p>Mon-Sun: 11am - 10pm</p></div>
+            <div class="footer-col"><h3>Contact</h3><p>(555) 123-4567</p></div>
+        </div>
+        <div class="copyright"><p>&copy; 2025 Savory Bites Restaurant,All rights reserved.</p></div>
+    </footer>
+
+    <script>
+        // 1. Navigation Logic
+        function switchTab(tabName) {
+            // Hide all tabs
+            const contents = document.getElementsByClassName('tab-content');
+            for(let content of contents) content.classList.remove('active');
+            
+            // Show target tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Update Buttons
+            const btns = document.getElementsByClassName('tab-btn');
+            for(let btn of btns) btn.classList.remove('active');
+            
+            // Highlight active button (if exists)
+            const activeBtn = Array.from(btns).find(b => b.innerText.toLowerCase() === tabName);
+            if(activeBtn) activeBtn.classList.add('active');
+
+            window.scrollTo(0, 0);
+        }
+
+        // 2. Open Order Page when Menu Item is Clicked
+        function openOrderPage(itemName, itemPrice) {
+            // Populate Details
+            document.getElementById('selectedItem').innerText = itemName;
+            document.getElementById('selectedPrice').innerText = itemPrice;
+            
+            // Switch to Order Tab
+            switchTab('order');
+            
+            // Ensure Form is visible and Success Message is hidden
+            document.getElementById('orderForm').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        // 3. Handle Form Submission
+        function submitOrder(e) {
+            e.preventDefault(); // Stop page reload
+            
+            // Hide Form
+            document.getElementById('orderForm').style.display = 'none';
+            // Show Success Message
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
+        // 4. Reset Order to order again
+        function resetOrder() {
+            document.getElementById('orderForm').reset();
+            switchTab('menu');
+        }
+    </script>
+
+</body>
+</html>
